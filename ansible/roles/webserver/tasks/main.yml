@@ -1,0 +1,20 @@
+---
+- name: Install Nginx
+  ansible.builtin.dnf:
+    name: nginx
+    state: present
+
+- name: Start and enable Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Copy Health Center website files
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../website/2098_health/"
+    dest: /usr/share/nginx/html/
+    owner: nginx
+    group: nginx
+    mode: '0644'
+    directory_mode: '0755'
